@@ -1,0 +1,42 @@
+src/dialogs.ts
+  s_1fcb6d7a419f9d::t_9d4b6cd75b107e 49
+  s_1fcb6d7a419f9d::t_a6f6773204aac1 3,41,53-54
+styles.css
+  s_1fcb6d7a419f9d::t_a6f6773204aac1 259,288-365
+  s_1fcb6d7a419f9d::t_9d4b6cd75b107e 287
+package.json
+  s_1fcb6d7a419f9d::t_134447fc2f1a09 3
+src/sound-picker.ts
+  s_1fcb6d7a419f9d::t_a6f6773204aac1 1-81,83-102,104-112
+  s_1fcb6d7a419f9d::t_9d4b6cd75b107e 82,103
+manifest.json
+  s_1fcb6d7a419f9d::t_134447fc2f1a09 4
+src/view.ts
+  s_1fcb6d7a419f9d::t_a6f6773204aac1 95
+versions.json
+  s_1fcb6d7a419f9d::t_134447fc2f1a09 3-4
+README.md
+  s_1fcb6d7a419f9d::t_9d4b6cd75b107e 20-22,45-46
+  s_1fcb6d7a419f9d::t_4d99265d57368e 49-50
+tests/sound.test.ts
+  s_1fcb6d7a419f9d::t_9d4b6cd75b107e 3,29-70
+  s_1fcb6d7a419f9d::t_57851e8c04cd32 71
+package-lock.json
+  s_1fcb6d7a419f9d::t_cac3f70655ac74 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "f8fe6138aa06641314e0a63d56504e8beca4dfea",
+  "prompts": {},
+  "sessions": {
+    "s_1fcb6d7a419f9d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29720-7894-7652-a0a6-0abe2437082e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hhhynnn <74031205+hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
