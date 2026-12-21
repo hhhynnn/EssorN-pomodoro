@@ -1,0 +1,35 @@
+src/view.ts
+  s_1fcb6d7a419f9d::t_1dd1badd8c0a56 43
+CONTRIBUTING.md
+  s_1fcb6d7a419f9d::t_1dd1badd8c0a56 1-13
+src/dialogs.ts
+  s_1fcb6d7a419f9d::t_1dd1badd8c0a56 43-45
+styles.css
+  s_1fcb6d7a419f9d::t_1dd1badd8c0a56 42,166,168,228,287,289
+.github/workflows/release.yml
+  s_1fcb6d7a419f9d::t_1dd1badd8c0a56 9-11,28-34
+package.json
+  s_1fcb6d7a419f9d::t_1dd1badd8c0a56 3
+versions.json
+  s_1fcb6d7a419f9d::t_1dd1badd8c0a56 1-4
+manifest.json
+  s_1fcb6d7a419f9d::t_1dd1badd8c0a56 4
+package-lock.json
+  s_1fcb6d7a419f9d::t_dd24ff86e5f296 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "bf1e508510081b6b3464bd5146ab35295bb2999b",
+  "prompts": {},
+  "sessions": {
+    "s_1fcb6d7a419f9d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29720-7894-7652-a0a6-0abe2437082e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hhhynnn <74031205+hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
