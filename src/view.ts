@@ -35,12 +35,12 @@ function dial(parent: HTMLElement, plugin: PomodoroPlugin) {
       transform: 'rotate(' + i * 6 + ' 120 120)'
     } });
   }
-  const status = clock.createDiv({ cls: 'pomo-state', attr: { role: 'status' } });
   const time = clock.createDiv({ cls: 'pomo-time', attr: { role: 'timer', 'aria-live': 'off' } });
   const sign = time.createSpan({ text: '−' });
   const min = digit(time, plugin, 60);
   time.createSpan({ cls: 'pomo-colon', text: ':' });
   const sec = digit(time, plugin, 1);
+  const status = clock.createDiv({ cls: 'pomo-state', attr: { role: 'status' } });
   const rounds = clock.createDiv({ cls: 'pomo-rounds', attr: { role: 'img' } });
   const dots = Array.from({ length: 4 }, () => rounds.createSpan());
   return () => {

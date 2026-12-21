@@ -40,7 +40,9 @@ export function settingsDialog(root: HTMLElement, plugin: PomodoroPlugin) {
     wood: t('Wood block', '木鱼'), chime: t('Wind chimes', '风铃'), piano: t('Piano', '钢琴'),
     drop: t('Water drops', '水滴'), bowl: t('Singing bowl', '颂钵'), digital: t('Digital', '电子音')
   };
-  const sound = field(t('Alarm sound', '提示音')).createEl('select');
+  const picker = field(t('Alarm sound', '提示音'));
+  picker.addClass('pomo-sound-picker');
+  const sound = picker.createEl('select');
   for (const tone of tones) sound.createEl('option', { text: labels[tone], value: tone });
   sound.value = prefs.tone;
   sound.onchange = () => preview.stop();
