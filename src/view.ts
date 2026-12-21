@@ -92,6 +92,7 @@ export class PomodoroView extends ItemView {
 
   async onClose() {
     this.redraw = undefined;
+    for (const box of this.contentEl.querySelectorAll<HTMLDialogElement>('dialog[open]')) box.close();
     this.contentEl.empty();
     this.contentEl.removeClass('pomodoro-content');
   }

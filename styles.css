@@ -256,7 +256,7 @@
   font-size: 14px;
   color: inherit;
 }
-.pomodoro-dialog :is(input[type=number], select) {
+.pomodoro-dialog :is(input[type=number], button.pomo-sound-trigger) {
   width: 100%;
   min-width: 0;
   background-color: var(--surface);
@@ -284,16 +284,83 @@
 .pomodoro-panel:fullscreen .pomo-dial { width: min(74cqi, 52vh); }
 .pomodoro-panel:fullscreen .pomo-adjust, .pomodoro-panel:fullscreen .pomo-footer { display: none; }
 .pomodoro-panel button:disabled { opacity: .5; cursor: default; }
-.pomodoro-dialog .pomo-sound-picker { position: relative; }
-.pomodoro-dialog .pomo-field select { appearance: none; background-image: none; padding: 0 26px 0 10px; }
-.pomodoro-dialog .pomo-sound-picker::after {
-  content: "";
-  position: absolute;
-  right: 13px;
-  width: 7px;
-  height: 7px;
-  border: solid var(--subtle);
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-  pointer-events: none;
+.pomodoro-dialog.pomo-choosing form p { visibility: hidden; }
+.pomodoro-dialog .pomo-save-row { justify-content: flex-end; }
+.pomodoro-dialog button.pomo-sound-trigger {
+  padding-inline: 10px;
+  justify-content: space-between;
+  font-weight: 400;
+  overflow: hidden;
+}
+.pomo-sound-trigger span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.pomo-sound-trigger[aria-expanded=true] {
+  border-color: var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.pomo-sound-trigger[aria-expanded=true] svg { transform: rotate(180deg); }
+.pomo-sound-menu {
+  position: fixed;
+  inset: var(--pomo-menu-y, 8px) auto auto var(--pomo-menu-x, 8px);
+  width: min(224px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  padding: 6px 7px 9px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 14px 32px -5px #23315128, 0 3px 9px #263b5610;
+  font-size: 14px;
+}
+.pomo-sound-menu[open] { display: flex; flex-direction: column; }
+.pomo-sound-menu::backdrop { background: rgb(39 61 95 / 5%); }
+.pomo-sound-list { overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
+.pomo-sound-menu button.pomo-sound-choice {
+  display: flex;
+  justify-content: flex-start;
+  height: 34px;
+  width: 100%;
+  padding-inline: 10px;
+  gap: 12px;
+  color: var(--ink);
+  font-weight: 400;
+}
+.pomo-sound-menu .pomo-sound-choice:focus-visible { outline-offset: -2px; }
+.pomo-sound-symbol {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--subtle);
+}
+.pomo-sound-menu .pomo-sound-mark { margin-left: auto; visibility: hidden; }
+.pomo-sound-menu button.pomo-sound-choice[aria-pressed=true] {
+  color: var(--accent-ink);
+  background: var(--tint);
+  font-weight: 600;
+}
+.pomo-sound-menu [aria-pressed=true] :is(.pomo-sound-mark,.pomo-sound-symbol) {
+  visibility: visible;
+  color: var(--accent);
+}
+.pomo-sound-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding: 8px 2px 0;
+  font-size: 12px;
+  color: var(--subtle);
+}
+.pomo-sound-footer button.pomo-primary {
+  margin-left: auto;
+  padding: 0 16px;
+  height: 31px;
+  font-size: 13px;
+  font-weight: 600;
 }

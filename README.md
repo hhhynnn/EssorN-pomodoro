@@ -17,7 +17,9 @@ At zero, the timer alerts once per round and keeps counting below zero. Extra fo
 
 ## Reminders and shortcuts
 
-Use the gear in the timer panel to pick and preview a wood block, wind chimes, piano, water drops, singing bowl, or digital tone. Set the volume and alarm length (0–60 seconds), or hide your focus totals. A volume or alarm length of zero silences the alarm.
+Open the gear menu and select **Alarm sound**. Click a sound or use the up and down arrows to hear it immediately. You can switch between wood block, wind chimes, piano, water drops, singing bowl, and digital tones without reopening the list. Click the same sound to play it again. Choose **Confirm** to close the list, then **Save settings** to keep the change.
+
+Adjust the volume and alarm length (0–60 seconds), or hide your focus totals. A volume or alarm length of zero silences the alarm. Preview uses the current volume and plays a single phrase.
 
 With the panel focused, press **Space** to start, pause, resume, or end overtime. Use **F** for full screen on supported devices, **T** for the panel theme, and **Shift + Left/Right** to change modes. The shortcuts stay inside the panel.
 
@@ -40,8 +42,11 @@ Download `main.js`, `manifest.json`, and `styles.css` from the [latest release](
 - 工作钟、短休息和长休息默认分别为 25、5 和 15 分钟。点击钟面上的分钟或秒数即可输入，也可以上下拖动、滚动鼠标或使用滑块和预设按钮。范围为 1 秒至 120 分钟。
 - 开始前调整会保存成该模式的默认时长。计时中或暂停时调整只影响本轮。归零后继续显示超时时间，每轮仅计次和提醒一次。超时也计入专注合计。
 - 完成 4 轮工作钟后可进入长休息。切换阶段后手动开始。「结束本轮」停止计时和铃声，保留统计。「重置」经确认后清空累计数据。
-- 右上角的设置可选木鱼、风铃、钢琴、水滴、颂钵和电子音。支持试听、调整音量和响铃时间，以及显示或隐藏专注记录。音量或响铃时间设为 0 即静音。
+- 打开右上角的设置，点击「提示音」。点选声音或按 ↑ ↓ 即可试听，切换时列表保持展开。再点同一项可以重听。点「确定」收起列表，再点「保存设置」生效。
+- 可选木鱼、风铃、钢琴、水滴、颂钵和电子音。试听按当前音量播放一遍。音量或响铃时间设为 0 可以关闭到时铃声。
 - 数据保存在本机当前库中，与网页版各自独立。关闭 Obsidian 后不会响铃，重新打开时会按截止时间恢复计时。
+
+<img src="./images/sound-picker.png" width="390" alt="选择提示音，水滴已选中，点击确定收起列表">
 
 ## Development
 
