@@ -175,13 +175,18 @@ export class PomodoroView extends ItemView {
     const footer = main.createDiv({ cls: 'pomo-footer' });
     const help = footer.createEl('details');
     help.createEl('summary', { text: t('Help and shortcuts', '使用说明与快捷键') });
-    for (const text of [
-      t('Click the digits to edit, or drag or scroll to adjust from 1 second to 120 minutes.', '点击数字可直接输入，也能上下拖动或滚动鼠标调整。时长从 1 秒到 120 分钟。'),
-      t('Adjustments before starting set the default for this mode. Later changes affect only the current session.', '开始前调整会保存为当前模式的默认值。计时或暂停时调整只影响本轮。'),
-      t('Overtime counts towards focus time. Each session counts and alerts once. After four sessions a long break is offered. Start each phase manually.', '归零后继续统计超时，每轮仅提醒和计次一次。每 4 轮专注后可进入长休息，切换后手动开始。'),
-      t('Ending stops the alarm and keeps totals. Reset clears totals. Closing the tab keeps the timer running. Alarms require Obsidian to stay open.', '结束本轮会停铃并保留记录。重置会清空累计数据。关闭标签后继续计时，退出 Obsidian 后不会响铃。'),
-      t('With the panel focused, press Space to start, pause, resume, or end overtime. F toggles full screen, T switches theme, and Shift + Left or Right changes mode.', '在面板内按空格开始、暂停或继续，归零后结束本轮。F 切换全屏，T 切换主题，Shift + ← / → 切换模式。')
-    ]) help.createEl('p', { text });
+    help.createEl('p', { text: t('Long break every 4 focus sessions.', '每 4 轮专注后可进入长休息。') });
+    for (const [key, action] of [
+      [t('Space', '空格'), t('Start/pause/end overtime', '开始、暂停、继续或结束超时')],
+      ['F', t('Toggle full screen', '切换全屏')],
+      ['T', t('Switch theme', '切换主题')],
+      ['Shift + ←', t('Previous mode', '上一个模式')],
+      ['Shift + →', t('Next mode', '下一个模式')]
+    ]) {
+      const row = help.createDiv({ cls: 'pomo-row pomo-shortcut' });
+      row.createEl('kbd', { text: key });
+      row.createSpan({ text: action });
+    }
     const reset = footer.createEl('button', { cls: 'pomo-reset', attr: { title: t('Reset the timer and clear totals', '重置计时并清空专注记录') } });
     setIcon(reset.createSpan(), 'rotate-ccw');
     reset.createSpan({ text: t('Reset', '重置') });

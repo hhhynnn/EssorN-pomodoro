@@ -4,7 +4,8 @@ import { Alarm, tones, type Tone } from './sound.ts';
 
 const labels: Record<Tone, string> = {
   wood: t('Wood block', '木鱼'), chime: t('Wind chimes', '风铃'), piano: t('Piano', '钢琴'),
-  drop: t('Water drops', '水滴'), bowl: t('Singing bowl', '颂钵'), digital: t('Digital', '电子音')
+  drop: t('Water drops', '水滴'), bowl: t('Singing bowl', '颂钵'), digital: t('Digital', '电子音'),
+  fadingTriple: t('Fading triple', '渐弱三连音')
 };
 
 const paths: Record<Tone, string> = {
@@ -13,7 +14,8 @@ const paths: Record<Tone, string> = {
   piano: 'M4 4h16q1.5 0 1.5 1.5v13Q21.5 20 20 20H4q-1.5 0-1.5-1.5v-13Q2.5 4 4 4zM8.8 4v16m6.4 0V4M8 4v9h1.6V4m4.8 0v9H16V4',
   drop: 'M12 2C10.7 5.4 4.9 10.8 4.9 15a7.1 7.1 0 0 0 14.2 0C19.1 10.8 13.3 5.4 12 2ZM8.6 15.1a3.4 3.4 0 0 0 2.6 3.3',
   bowl: 'M2.6 10.4h18.8c0 5-4.1 8.5-9.4 8.5s-9.4-3.5-9.4-8.5ZM8 21h8M4.4 7.8h15.2M13 7.5l6.4-5.1',
-  digital: 'M2.5 10v4m4-7.5v11M10.5 3v18m4-14.5v11m4-9v7m3-5v3'
+  digital: 'M2.5 10v4m4-7.5v11M10.5 3v18m4-14.5v11m4-9v7m3-5v3',
+  fadingTriple: 'M2 8v8M4.5 4v16M7 8v8M10 9.5v5m2.5-7.5v10m2.5-7.5v5m3-4v3m2-4.5v6m2-4.5v3'
 };
 
 // A second modal stays above the scrollable settings form and keeps the form inert.

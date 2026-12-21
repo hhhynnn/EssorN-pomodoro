@@ -230,6 +230,16 @@
 .pomo-footer details[open] { flex-basis: 100%; }
 .pomo-footer summary { cursor: pointer; line-height: 32px; }
 .pomo-footer p { line-height: 1.7; margin: 6px 0; }
+.pomo-footer .pomo-shortcut { padding: 2px 0; text-align: end; }
+.pomo-shortcut kbd {
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font: inherit;
+  white-space: nowrap;
+}
 .pomo-footer button.pomo-reset { margin-left: auto; padding: 0 4px; font-size: 12px; }
 .pomodoro-dialog {
   width: min(390px, calc(100vw - 26px));

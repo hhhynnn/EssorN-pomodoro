@@ -1,12 +1,37 @@
-export const tones = ['wood', 'chime', 'piano', 'drop', 'bowl', 'digital'] as const;
+export const tones = ['wood', 'chime', 'piano', 'drop', 'bowl', 'digital', 'fadingTriple'] as const;
 export type Tone = typeof tones[number];
 
 export function toneOrDefault(value: unknown): Tone {
   return tones.find(tone => tone === value) ?? 'wood';
 }
 
+// Three soft beeps per group, repeated at the same pitch with diminishing volume.
+function fadingTriple(rate: number) {
+  const hz = 880 * 2 ** (1 / 12);
+  const mix = new Float64Array(Math.round(2.6 * rate));
+  const pulse = new Float64Array(Math.ceil(.23 * rate));
+  for (let i = 0; i < pulse.length; i++) {
+    const time = i / rate;
+    const phase = 2 * Math.PI * hz * time;
+    const attack = .5 - .5 * Math.cos(Math.PI * Math.min(1, time / .009));
+    const release = .5 - .5 * Math.cos(Math.PI * Math.min(1, (.23 - time) / .045));
+    const envelope = .72 * Math.exp(-Math.max(0, time - .064) / .019) + .28 * Math.exp(-time / .055);
+    pulse[i] = attack * release * envelope *
+      (Math.sin(phase) + .019 * Math.sin(phase * 2) + .004 * Math.sin(phase * 3));
+  }
+  [.23, .119, .052].forEach((level, group) => {
+    [1, .97, .94].forEach((weight, beat) => {
+      const start = Math.round(rate * (.06 + group * .8 + beat * .153));
+      for (let i = 0; i < pulse.length; i++) mix[start + i] += level * weight * pulse[i];
+    });
+  });
+  // Match the 16-bit PCM reference after overlapping tails have been mixed.
+  return Float32Array.from(mix, sample => Math.round(sample * 32767) / 32768);
+}
+
 // Each phrase includes its rest, so Web Audio can repeat it without JS timers.
 export function synthesize(tone: Tone, rate: number) {
+  if (tone === 'fadingTriple') return fadingTriple(rate);
   const length = { wood: 1.1, chime: 2.2, piano: 2.1, drop: 1.4, bowl: 3.2, digital: 1.15 }[tone];
   const samples = new Float32Array(Math.round(rate * length));
   function note(start: number, duration: number, hz: number, level: number, decay: number,

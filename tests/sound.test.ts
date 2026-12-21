@@ -13,7 +13,32 @@ test('each alarm has its own audible non-clipping waveform with silent endpoints
     assert.equal(samples.at(-1), 0);
     signatures.add(samples.slice(100, 110).join());
   }
-  assert.equal(signatures.size, 6);
+  assert.equal(signatures.size, tones.length);
+});
+
+test('fading triples keep their pitch and fade across three groups at both sample rates', () => {
+  for (const rate of [44100, 48000]) {
+    const samples = synthesize('fadingTriple', rate);
+    assert.equal(samples.length, Math.round(2.6 * rate));
+    const levels = [1, .119 / .23, .052 / .23];
+    // The tail of each beep overlaps the next. Compare the mixed peaks to the reference.
+    const peaks = [.21954, .20996, .20392];
+    for (const [group, level] of levels.entries()) {
+      for (const [beat, reference] of peaks.entries()) {
+        const start = Math.round(rate * (.06 + group * .8 + beat * .153));
+        const segment = samples.slice(start, start + Math.round(rate * .1));
+        const peak = Math.max(...segment);
+        assert.ok(Math.abs(peak - level * reference) < .001);
+        const crossings: number[] = [];
+        for (let i = 1; i < segment.length; i++) {
+          if (segment[i - 1] <= 0 && segment[i] > 0) crossings.push(i);
+        }
+        const hz = 70 * rate / (crossings[80] - crossings[10]);
+        assert.ok(Math.abs(hz - 932.33) < .5);
+      }
+    }
+    assert.ok(samples.slice(Math.round(2.2 * rate)).every(x => x === 0));
+  }
 });
 
 test('saved alarm choices and a hidden record panel survive reload', () => {
