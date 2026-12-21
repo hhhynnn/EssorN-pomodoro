@@ -1,0 +1,10 @@
+{
+  "id": "essorn-pomodoro",
+  "name": "EssorN Pomodoro",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "Time focus sessions and breaks in a sidebar tab, track overtime, and get offline sound reminders.",
+  "author": "hhhynnn",
+  "isDesktopOnly": false,
+  "authorUrl": "https://github.com/hhhynnn"
+}
