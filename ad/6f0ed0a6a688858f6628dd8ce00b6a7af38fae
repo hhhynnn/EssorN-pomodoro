@@ -1,0 +1,70 @@
+src/timer.ts
+  s_1fcb6d7a419f9d::t_ae160b567437b2 1-2,13-22
+  s_1fcb6d7a419f9d::t_1b60dc5e002d9d 4-5
+  s_1fcb6d7a419f9d::t_5e95cb6e663ce3 3,6-12,23-144
+src/labels.ts
+  s_1fcb6d7a419f9d::t_1b60dc5e002d9d 1-14
+src/sound.ts
+  s_1fcb6d7a419f9d::t_ae160b567437b2 1-118,120-121
+  s_1fcb6d7a419f9d::t_6f205a3a751123 119
+src/digit.ts
+  s_1fcb6d7a419f9d::t_1b60dc5e002d9d 1-20
+  s_1fcb6d7a419f9d::t_ee2288982730be 21-94
+src/dialogs.ts
+  s_1fcb6d7a419f9d::t_ae160b567437b2 1-3,24,29,32-65,69,75
+  s_1fcb6d7a419f9d::t_1b60dc5e002d9d 9-21,30,66
+  s_1fcb6d7a419f9d::t_59888b1527105b 4-8,22-23,25-28,31,67-68,70-74,76-77
+tests/sound.test.ts
+  s_1fcb6d7a419f9d::t_a090db343af359 1-28
+src/view.ts
+  s_1fcb6d7a419f9d::t_1b60dc5e002d9d 1-62,64-80,117-119,123-151,155,160-186,215-228,235-241
+  s_1fcb6d7a419f9d::t_a090db343af359 120,191
+  s_1fcb6d7a419f9d::t_ae160b567437b2 107
+  s_1fcb6d7a419f9d::t_1940524ed4f0e2 63,81-106,108-116,121-122,152-154,156-159,187-190,192-214,229-234,242-245
+tests/timer.test.ts
+  s_1fcb6d7a419f9d::t_cca020912deb69 1-127
+src/main.ts
+  s_1fcb6d7a419f9d::t_a090db343af359 3-26,42
+  s_1fcb6d7a419f9d::t_1b60dc5e002d9d 1,35-40,71-102
+  s_1fcb6d7a419f9d::t_ae160b567437b2 103-120
+  s_1fcb6d7a419f9d::t_c39b68a986402b 2,27-34,41,43-70,121-138
+styles.css
+  s_1fcb6d7a419f9d::t_5be484408d839e 235-259,261-262,264-269,273-286,300
+  s_1fcb6d7a419f9d::t_45687507f2904f 1-167,169-226,228-234,292
+  s_1fcb6d7a419f9d::t_ae160b567437b2 260,263,287
+  s_1fcb6d7a419f9d::t_081f7788e2e405 168,227,270-272,288-291,293-299,301
+.github/workflows/release.yml
+  s_1fcb6d7a419f9d::t_c8ef845127d328 1-31
+.gitignore
+  s_1fcb6d7a419f9d::t_8bed046fe893d6 1-4
+LICENSE
+  s_1fcb6d7a419f9d::t_ea634e7971a055 1-21
+README.md
+  s_1fcb6d7a419f9d::t_0035e43ca6ea84 1-50
+manifest.json
+  s_1fcb6d7a419f9d::t_8f5c1dae6c39ec 1-10
+package-lock.json
+  s_1fcb6d7a419f9d::t_d2a918ad084937 1-645
+package.json
+  s_1fcb6d7a419f9d::t_389ca82cebe01e 1-21
+tsconfig.json
+  s_1fcb6d7a419f9d::t_ec51d578369d7e 1-18
+versions.json
+  s_1fcb6d7a419f9d::t_896ce73a72af16 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ad6f0ed0a6a688858f6628dd8ce00b6a7af38fae",
+  "prompts": {},
+  "sessions": {
+    "s_1fcb6d7a419f9d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29720-7894-7652-a0a6-0abe2437082e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hhhynnn <74031205+hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
