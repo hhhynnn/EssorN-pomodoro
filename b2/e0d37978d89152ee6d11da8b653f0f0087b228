@@ -1,0 +1,19 @@
+README.md
+  s_7fcf8e4c03657a::t_18a36758a7c438 3,5,7,9-11,13,15,17-19,21,23,25,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "b2e0d37978d89152ee6d11da8b653f0f0087b228",
+  "prompts": {},
+  "sessions": {
+    "s_7fcf8e4c03657a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29d93-0c67-7df0-be65-d3c959860985",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hhhynnn <74031205+hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
